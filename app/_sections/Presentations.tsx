@@ -165,9 +165,10 @@ function ProductCard({ product, onContact }: { product: Product; onContact: () =
 
         <p className="text-sm text-(--bark)/70">{product.description}</p>
 
-        <div className="mt-2 flex items-center justify-between border-t border-(--sand) pt-3 gap-3 min-w-0">
+        <div className="mt-auto flex items-center justify-between border-t border-(--sand) pt-3 gap-3 min-w-0">
           {product.upcoming ? (
-            <span className="font-(family-name:--font-display) text-base text-(--bark)/60 italic truncate">
+            // h-11 = alto del Button md, así la línea del footer alinea con las cards que sí tienen botón
+            <span className="flex h-11 items-center font-(family-name:--font-display) text-base text-(--bark)/60 italic truncate">
               Próximamente
             </span>
           ) : (
