@@ -24,7 +24,7 @@ const products: Product[] = [
     weight: "250 g",
     format: "Molido medio",
     description: "El tamaño justo para probar o para quienes viven solos. Listo para cafetera o filtro.",
-    price: "$4.00",
+    price: "$5.00",
     image: "/img/pres1.png",
   },
   {
@@ -38,10 +38,18 @@ const products: Product[] = [
   },
   {
     name: "Café en grano",
+    weight: "250 g",
+    format: "Grano entero",
+    description: "Para quienes muelen al momento y quieren probar antes de comprometerse con el formato grande.",
+    price: "$7.00",
+    image: "/img/pres5.jpeg",
+  },
+  {
+    name: "Café en grano",
     weight: "450 g",
     format: "Grano entero",
     description: "Para quienes muelen al momento y persiguen el aroma más fresco posible.",
-    price: "$10.00",
+    price: "$12.00",
     image: "/img/pres2.png",
   },
   {
@@ -80,12 +88,16 @@ export default function Presentations({
           <div data-scrub-viewport className="no-scrollbar max-md:max-h-[calc(100dvh_-_var(--header-h)_-_6rem)] max-md:overflow-hidden md:max-h-none md:overflow-visible">
             <div data-scrub-track>
               <h3 className="mb-10 md:mb-12 font-(family-name:--font-display) text-3xl md:text-5xl text-center text-(--coffee)">
-                Un café, cuatro formas de{" "}
+                Un café, cinco formas de{" "}
                 <em className="not-italic text-(--green) font-semibold">vivirlo</em>.
               </h3>
-              <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {/* Flex-wrap centrado: las filas incompletas (2+2+1 en md, 3+2 en lg) quedan centradas. 5 en fila solo desde xl (~224-240px por card). */}
+              <ul className="flex flex-wrap justify-center gap-5">
                 {products.map((product, i) => (
-                  <li key={`${product.name}-${product.weight}-${i}`}>
+                  <li
+                    key={`${product.name}-${product.weight}-${i}`}
+                    className="w-full md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-5rem)/5)]"
+                  >
                     <ProductCard product={product} onContact={handleContactModal} />
                   </li>
                 ))}
@@ -124,7 +136,7 @@ function ProductCard({ product, onContact }: { product: Product; onContact: () =
             src={product.image}
             alt={`${product.name} ${product.weight}`}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 80vw"
+            sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 80vw"
             className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
               product.upcoming ? "blur-md scale-110" : ""
             }`}
