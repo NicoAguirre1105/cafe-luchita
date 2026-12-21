@@ -69,7 +69,8 @@ export default function Presentations({
   handleContactModal: () => void
 }) {
   return (
-    <ScrollChapter tone="cream" id="Presentaciones"
+    // stepVh 90 (default 65): con 5 cards el track mobile mide ~1900px; 90 devuelve la velocidad de scrub que tenía con 4
+    <ScrollChapter tone="cream" id="Presentaciones" stepVh={90}
       steps={[
         <Container size="wide" key="header">
           <SectionHeader

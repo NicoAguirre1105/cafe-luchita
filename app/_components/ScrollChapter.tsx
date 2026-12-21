@@ -33,9 +33,9 @@ export default function ScrollChapter({ id, tone = "milk", steps, stepVh = 65 }:
       const viewport = stepEl.querySelector<HTMLElement>("[data-scrub-viewport]")
       const track = viewport?.querySelector<HTMLElement>("[data-scrub-track]")
       if (!viewport || !track) return undefined
-      const distance = track.scrollHeight - viewport.clientHeight
-      if (distance <= 0) return undefined
-      return { el: track, distance }
+      // Siempre se registra (aunque hoy mida 0, ej. carga en desktop con md:max-h-none):
+      // la distancia se re-mide en cada refresh, así un resize a mobile sí scrubea.
+      return { el: track, distance: () => Math.max(0, track.scrollHeight - viewport.clientHeight) }
     })
 
     ctx?.register({

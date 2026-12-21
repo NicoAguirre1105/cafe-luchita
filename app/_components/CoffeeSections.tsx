@@ -17,7 +17,7 @@ export interface ChapterData {
   stepVh: number
   stepEls: HTMLDivElement[]
   /** por índice de paso: tramo interno a desplazar durante el tiempo de lectura (ver ScrollChapter) */
-  scrubEls?: ({ el: HTMLElement; distance: number } | undefined)[]
+  scrubEls?: ({ el: HTMLElement; distance: () => number } | undefined)[]
 }
 
 interface CoffeeSectionsContextValue {
@@ -35,8 +35,8 @@ interface ScheduleOp {
   chapterIndex?: number
   /** solo en el primer stepIn de un capítulo con id — para registrar la label de navegación */
   chapterId?: string
-  /** solo en "scrub" — distancia en px a desplazar el tramo interno */
-  distance?: number
+  /** solo en "scrub" — distancia en px a desplazar el tramo interno (se re-mide en cada refresh) */
+  distance?: () => number
 }
 
 // Recorre los capítulos y arma la línea de tiempo (en vh) del timeline maestro:
@@ -117,6 +117,7 @@ export default function CoffeeSections({ children }: { children: React.ReactNode
           scrub: 0.6,
           pin: true,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
         defaults: { ease: "power1.inOut" },
       })
@@ -133,7 +134,10 @@ export default function CoffeeSections({ children }: { children: React.ReactNode
         } else if (op.kind === "stepOut") {
           tl.to(op.el!, { autoAlpha: 0, y: -28, duration: op.duration }, op.at)
         } else if (op.kind === "scrub") {
-          tl.fromTo(op.el!, { y: 0 }, { y: -op.distance!, duration: op.duration, ease: "none" }, op.at)
+          // y como función + invalidateOnRefresh: la distancia se re-mide en cada
+          // refresh (resize, rotación), no queda congelada con el ancho de carga.
+          const distance = op.distance!
+          tl.fromTo(op.el!, { y: 0 }, { y: () => -distance(), duration: op.duration, ease: "none" }, op.at)
         } else {
           // GSAP solo decide CUÁNDO cambia el capítulo activo (según scroll y
           // dirección) — el color en sí lo interpola la transición CSS nativa
